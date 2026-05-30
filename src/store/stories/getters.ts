@@ -159,6 +159,32 @@ export function storyPassageTags(story: Story) {
 	).sort();
 }
 
+/**
+ * Returns variables that appear in a story's passage text, along with how many
+ * times each is used. This is a heuristic that looks for `$name` and `_name`
+ * tokens, which cover the variable syntax used by the major story formats
+ * (Harlowe, SugarCube, Chapbook). It does not understand format-specific
+ * grammar, so it may include false positives.
+ */
+export function storyVariables(story: Story) {
+	const counts = new Map<string, number>();
+	const matcher = /[$_][A-Za-z_]\w*/g;
+
+	story.passages.forEach(passage => {
+		const matches = passage.text.match(matcher);
+
+		if (matches) {
+			matches.forEach(name =>
+				counts.set(name, (counts.get(name) ?? 0) + 1)
+			);
+		}
+	});
+
+	return Array.from(counts.entries())
+		.map(([name, count]) => ({count, name}))
+		.sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export function storyStats(story: Story) {
 	const links = story.passages.reduce<string[]>(
 		(links, passage) => [
