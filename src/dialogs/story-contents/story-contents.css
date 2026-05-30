@@ -1,0 +1,326 @@
+.story-contents-dialog {
+	position: relative;
+}
+
+.story-contents-dialog .story-contents {
+	font-size: 95%;
+	/* Defensive scroll: image-heavy stories can produce more content than the
+	   dialog card's own overflow:auto can comfortably handle inside the
+	   collapsed/maximized states, so we make the inner scroll explicit. */
+	max-height: calc(100vh - 8 * var(--grid-size));
+	overflow-y: auto;
+	padding-bottom: calc(var(--grid-size) / 2);
+}
+
+/* Collapsible sections, styled like a VS Code tree view. */
+
+.story-contents-dialog .story-contents-section-header {
+	align-items: center;
+	appearance: none;
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	display: flex;
+	font: inherit;
+	font-weight: bold;
+	gap: calc(var(--grid-size) / 2);
+	padding: calc(var(--grid-size) / 2) var(--grid-size);
+	text-align: left;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	width: 100%;
+}
+
+.story-contents-dialog .story-contents-section-header:hover {
+	background-color: var(--light-gray-translucent);
+}
+
+.story-contents-dialog .story-contents-twisty,
+.story-contents-dialog .story-contents-section-icon,
+.story-contents-dialog .story-contents-row-icon {
+	align-items: center;
+	display: inline-flex;
+	flex-shrink: 0;
+	justify-content: center;
+}
+
+.story-contents-dialog .story-contents-twisty svg {
+	height: 16px;
+	width: 16px;
+}
+
+.story-contents-dialog .story-contents-section-icon svg,
+.story-contents-dialog .story-contents-row-icon svg {
+	height: 18px;
+	width: 18px;
+}
+
+.story-contents-dialog .story-contents-section-icon {
+	color: var(--dark-blue);
+}
+
+.story-contents-dialog .story-contents-section-label {
+	flex-grow: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.story-contents-dialog .story-contents-section-body {
+	padding-bottom: calc(var(--grid-size) / 2);
+}
+
+/* Rows within a section (passages, tags, variables). */
+
+.story-contents-dialog .story-contents-row {
+	align-items: center;
+	display: flex;
+	gap: calc(var(--grid-size) / 2);
+	/* Indent past the twisty so rows line up under the section label. */
+	padding: calc(var(--grid-size) / 4) var(--grid-size)
+		calc(var(--grid-size) / 4) calc(var(--grid-size) * 2.5);
+}
+
+.story-contents-dialog .story-contents-row-button {
+	appearance: none;
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	text-align: left;
+	width: 100%;
+}
+
+.story-contents-dialog .story-contents-row-button:hover,
+.story-contents-dialog .story-contents-row-button:focus {
+	background-color: var(--light-blue-translucent);
+}
+
+.story-contents-dialog .story-contents-row-icon {
+	color: var(--gray);
+}
+
+.story-contents-dialog .story-contents-row-label {
+	flex-grow: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Count badges, aligned to the right edge of a row. */
+
+.story-contents-dialog .story-contents-count {
+	color: var(--gray);
+	flex-shrink: 0;
+	font-size: 90%;
+	font-variant-numeric: tabular-nums;
+}
+
+.story-contents-dialog .story-contents-tag-chip {
+	background-color: var(--light-green);
+	border-radius: var(--corner-round);
+	color: var(--dark-green);
+	flex-shrink: 0;
+	font-size: 85%;
+	padding: 0 calc(var(--grid-size) / 2);
+}
+
+/* Metadata definition list. */
+
+.story-contents-dialog .story-contents-metadata {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: calc(var(--grid-size) / 4) var(--grid-size);
+	margin: 0;
+	padding: calc(var(--grid-size) / 4) var(--grid-size)
+		calc(var(--grid-size) / 2) calc(var(--grid-size) * 2.5);
+}
+
+.story-contents-dialog .story-contents-metadata dt {
+	color: var(--gray);
+}
+
+.story-contents-dialog .story-contents-metadata dd {
+	margin: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.story-contents-dialog .story-contents-empty {
+	color: var(--gray);
+	font-style: italic;
+	margin: 0;
+	padding: calc(var(--grid-size) / 4) var(--grid-size)
+		calc(var(--grid-size) / 4) calc(var(--grid-size) * 2.5);
+}
+
+/* Images section. */
+
+.story-contents-dialog .story-contents-images-toolbar {
+	padding: calc(var(--grid-size) / 4) var(--grid-size)
+		calc(var(--grid-size) / 2) calc(var(--grid-size) * 2.5);
+}
+
+.story-contents-dialog .story-contents-import-button {
+	align-items: center;
+	appearance: none;
+	background: none;
+	border: 1px dashed var(--gray);
+	border-radius: var(--corner-round);
+	color: inherit;
+	cursor: pointer;
+	display: inline-flex;
+	font: inherit;
+	gap: calc(var(--grid-size) / 2);
+	padding: calc(var(--grid-size) / 2) var(--grid-size);
+}
+
+.story-contents-dialog .story-contents-import-button:hover,
+.story-contents-dialog .story-contents-import-button:focus {
+	background-color: var(--light-blue-translucent);
+	border-color: var(--dark-blue);
+	border-style: solid;
+	color: var(--dark-blue);
+}
+
+.story-contents-dialog .story-contents-import-button svg {
+	height: 16px;
+	width: 16px;
+}
+
+/* File-list view (VS Code-style). Thumbnails are not rendered eagerly --
+   clicking the preview button opens a full-size overlay. */
+
+.story-contents-dialog .story-contents-image-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.story-contents-dialog .story-contents-image-row {
+	align-items: center;
+	display: flex;
+	gap: calc(var(--grid-size) / 2);
+	padding: calc(var(--grid-size) / 4) var(--grid-size)
+		calc(var(--grid-size) / 4) calc(var(--grid-size) * 2.5);
+}
+
+.story-contents-dialog .story-contents-image-row:hover {
+	background-color: var(--light-gray-translucent);
+}
+
+.story-contents-dialog .story-contents-image-name {
+	color: var(--dark-gray);
+	flex-grow: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.story-contents-dialog .story-contents-image-size {
+	color: var(--gray);
+	flex-shrink: 0;
+	font-size: 85%;
+	font-variant-numeric: tabular-nums;
+}
+
+.story-contents-dialog .story-contents-image-action {
+	align-items: center;
+	appearance: none;
+	background: none;
+	border: none;
+	border-radius: var(--corner-round);
+	color: var(--gray);
+	cursor: pointer;
+	display: inline-flex;
+	flex-shrink: 0;
+	height: 22px;
+	justify-content: center;
+	padding: 0;
+	width: 22px;
+}
+
+.story-contents-dialog .story-contents-image-action:hover,
+.story-contents-dialog .story-contents-image-action:focus {
+	background-color: var(--light-blue-translucent);
+	color: var(--dark-blue);
+	outline: none;
+}
+
+.story-contents-dialog .story-contents-image-action-danger:hover,
+.story-contents-dialog .story-contents-image-action-danger:focus {
+	background-color: var(--light-red-translucent);
+	color: var(--dark-red);
+}
+
+.story-contents-dialog .story-contents-image-action svg {
+	height: 16px;
+	width: 16px;
+}
+
+/* Full-size preview overlay. Anchored inside the dialog card. */
+
+.story-contents-dialog .story-contents-image-preview {
+	align-items: center;
+	background-color: var(--dark-gray-translucent);
+	border-radius: var(--corner-round);
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--grid-size) / 2);
+	inset: 0;
+	justify-content: center;
+	padding: var(--grid-size);
+	position: absolute;
+	z-index: 10;
+}
+
+.story-contents-dialog .story-contents-image-preview img {
+	background-color: var(--white);
+	border-radius: var(--corner-round);
+	box-shadow: var(--shadow-large);
+	max-height: calc(100% - var(--grid-size) * 4);
+	max-width: 100%;
+	object-fit: contain;
+}
+
+.story-contents-dialog .story-contents-image-preview-name {
+	background-color: var(--white-translucent);
+	border-radius: var(--corner-round);
+	color: var(--black);
+	font-size: 90%;
+	padding: calc(var(--grid-size) / 4) calc(var(--grid-size) / 2);
+}
+
+.story-contents-dialog .story-contents-image-preview-close {
+	align-items: center;
+	appearance: none;
+	background-color: var(--white);
+	border: none;
+	border-radius: 50%;
+	box-shadow: var(--shadow-small);
+	color: var(--black);
+	cursor: pointer;
+	display: inline-flex;
+	height: 32px;
+	justify-content: center;
+	padding: 0;
+	position: absolute;
+	right: var(--grid-size);
+	top: var(--grid-size);
+	width: 32px;
+}
+
+.story-contents-dialog .story-contents-image-preview-close:hover,
+.story-contents-dialog .story-contents-image-preview-close:focus {
+	background-color: var(--light-red);
+	color: var(--dark-red);
+	outline: none;
+}
+
+.story-contents-dialog .story-contents-image-preview-close svg {
+	height: 18px;
+	width: 18px;
+}

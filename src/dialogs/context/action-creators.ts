@@ -1,6 +1,45 @@
 import {Thunk} from 'react-hook-thunk-reducer';
 import {DialogsAction, DialogsState} from '../dialogs.types';
 import {PassageEditStack} from '../passage-edit';
+import {StoryContentsDialog} from '../story-contents';
+
+/**
+ * Opens the story contents dialog, or highlights it if it's already open. This
+ * is a thunk (instead of a plain `addDialog` action) so that we can match an
+ * existing dialog by story ID alone--the `setCenter` callback passed to the
+ * dialog is recreated on every render, so comparing it would always fail and
+ * cause a new dialog to be added each time the button is clicked.
+ */
+export function openStoryContentsDialog(
+	storyId: string
+): Thunk<DialogsState, DialogsAction> {
+	return (dispatch, state) => {
+		const existingIndex = state().findIndex(
+			dialog =>
+				dialog.component === StoryContentsDialog &&
+				dialog.props?.storyId === storyId
+		);
+
+		if (existingIndex === -1) {
+			dispatch({
+				type: 'addDialog',
+				component: StoryContentsDialog,
+				props: {storyId}
+			});
+		} else {
+			dispatch({
+				type: 'setDialogCollapsed',
+				collapsed: false,
+				index: existingIndex
+			});
+			dispatch({
+				type: 'setDialogHighlighted',
+				highlighted: true,
+				index: existingIndex
+			});
+		}
+	};
+}
 
 /**
  * Adds a passage editor dialog, either creating a new stack for it or adding it

@@ -42,6 +42,26 @@
 			"donateToTwine": "Ayuda a Twine a crecer con una donación",
 			"codeHeader": "Programación"
 		},
+		"storyContents": {
+			"title": "Contenido de la historia",
+			"metadata": "Historia",
+			"name": "Nombre",
+			"format": "Formato de la historia",
+			"startPassage": "Pasaje inicial",
+			"passageCount": "Número de pasajes",
+			"wordCount": "Número de palabras",
+			"passagesLabel": "Pasajes",
+			"tagsLabel": "Etiquetas de pasaje",
+			"variablesLabel": "Variables",
+			"imagesLabel": "Imágenes",
+			"importImages": "Importar imágenes",
+			"noImages": "Todavía no se han importado imágenes.",
+			"copyCode": "Copiar código para esta imagen",
+			"previewImage": "Previsualizar imagen",
+			"start": "Inicio",
+			"noTags": "Esta historia no tiene etiquetas de pasaje.",
+			"noVariables": "No se detectaron variables en esta historia."
+		},
 		"appDonation": {"noThanks": "No gracias"},
 		"appPrefs": {"language": "Idioma"},
 		"passageEdit": {},
@@ -66,6 +86,9 @@
 	},
 	"routes": {
 		"storyEdit": {
+			"toolbar": {
+				"storyContents": "Contenido"
+			},
 			"topBar": {
 				"addPassage": "Pasaje",
 				"editJavaScript": "Editar JavaScript de la historia",

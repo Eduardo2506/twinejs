@@ -12,11 +12,12 @@ import {ZoomButtons} from './zoom-buttons';
 export interface StoryEditToolbarProps {
 	getCenter: () => Point;
 	onOpenFuzzyFinder: () => void;
+	setCenter: (value: Point) => void;
 	story: Story;
 }
 
 export const StoryEditToolbar: React.FC<StoryEditToolbarProps> = props => {
-	const {getCenter, onOpenFuzzyFinder, story} = props;
+	const {getCenter, onOpenFuzzyFinder, setCenter, story} = props;
 	const {t} = useTranslation();
 
 	return (
@@ -35,7 +36,7 @@ export const StoryEditToolbar: React.FC<StoryEditToolbarProps> = props => {
 						story={story}
 					/>
 				),
-				[t('common.story')]: <StoryActions story={story} />,
+				[t('common.story')]: <StoryActions setCenter={setCenter} story={story} />,
 				[t('common.build')]: <BuildActions story={story} />,
 				[t('common.appName')]: <AppActions />
 			}}

@@ -6,15 +6,18 @@ import {DetailsButton} from './details-button';
 import {FindReplaceButton} from './find-replace-button';
 import {JavaScriptButton} from './javascript-button';
 import {PassageTagsButton} from './passage-tags-button';
+import {StoryContentsButton} from './story-contents-button';
 import {StylesheetButton} from './stylesheet-button';
+import {Point} from '../../../../util/geometry';
 
 export interface StoryActionsProps {
+	setCenter: (value: Point) => void;
 	story: Story;
 }
 
 export const StoryActions: React.FC<StoryActionsProps> = props => {
 	const {dispatch, stories} = useStoriesContext();
-	const {story} = props;
+	const {setCenter, story} = props;
 
 	return (
 		<ButtonBar>
@@ -25,6 +28,7 @@ export const StoryActions: React.FC<StoryActionsProps> = props => {
 				story={story}
 			/>
 			<DetailsButton story={story} />
+			<StoryContentsButton setCenter={setCenter} story={story} />
 			<PassageTagsButton story={story} />
 			<JavaScriptButton story={story} />
 			<StylesheetButton story={story} />

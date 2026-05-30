@@ -1,5 +1,10 @@
 import {PassageEditStack} from '../../passage-edit';
-import {addPassageEditors, removePassageEditors} from '../action-creators';
+import {StoryContentsDialog} from '../../story-contents';
+import {
+	addPassageEditors,
+	openStoryContentsDialog,
+	removePassageEditors
+} from '../action-creators';
 
 describe('addPassageEditors', () => {
 	it("dispatches an action to create a passage editor stack if one doesn't exist", () => {
@@ -180,5 +185,63 @@ describe('removePassageEditors', () => {
 		removePassageEditors(['test-passage-id'])(dispatch, () => []);
 		expect(dispatch).not.toBeCalled();
 		warnSpy.mockReset();
+	});
+});
+
+describe('openStoryContentsDialog', () => {
+	it('dispatches an addDialog action when no story-contents dialog exists', () => {
+		const dispatch = jest.fn();
+
+		openStoryContentsDialog('test-story-id')(dispatch, () => []);
+		expect(dispatch.mock.calls).toEqual([
+			[
+				{
+					component: StoryContentsDialog,
+					props: {storyId: 'test-story-id'},
+					type: 'addDialog'
+				}
+			]
+		]);
+	});
+
+	it('uncollapses and highlights an existing dialog for the same story', () => {
+		const dispatch = jest.fn();
+
+		openStoryContentsDialog('test-story-id')(dispatch, () => [
+			{
+				collapsed: true,
+				component: StoryContentsDialog,
+				highlighted: false,
+				maximized: false,
+				props: {storyId: 'test-story-id'}
+			}
+		]);
+		expect(dispatch.mock.calls).toEqual([
+			[{collapsed: false, index: 0, type: 'setDialogCollapsed'}],
+			[{highlighted: true, index: 0, type: 'setDialogHighlighted'}]
+		]);
+	});
+
+	it('opens a new dialog when an existing one is for a different story', () => {
+		const dispatch = jest.fn();
+
+		openStoryContentsDialog('test-story-id')(dispatch, () => [
+			{
+				collapsed: false,
+				component: StoryContentsDialog,
+				highlighted: false,
+				maximized: false,
+				props: {storyId: 'other-story-id'}
+			}
+		]);
+		expect(dispatch.mock.calls).toEqual([
+			[
+				{
+					component: StoryContentsDialog,
+					props: {storyId: 'test-story-id'},
+					type: 'addDialog'
+				}
+			]
+		]);
 	});
 });

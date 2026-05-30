@@ -29,6 +29,7 @@
   - [Renaming a Story](editing-stories/renaming.md)
   - [Changing the Story Format](editing-stories/changing-story-format.md)
   - [Viewing Story Statistics](editing-stories/stats.md)
+  - [Viewing Story Contents](editing-stories/story-contents.md)
   - [Editing Story JavaScript and CSS](editing-stories/js-and-css.md)
 - [Publishing Your Work](publishing/index.md)
   - [Testing a Story](publishing/testing.md)

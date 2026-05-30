@@ -15,7 +15,7 @@ jest.mock('../../../../../components/story/rename-story-button');
 const TestStoryActions: React.FC = () => {
 	const {stories} = useStoriesContext();
 
-	return <StoryActions story={stories[0]} />;
+	return <StoryActions setCenter={jest.fn()} story={stories[0]} />;
 };
 
 describe('<StoryActions>', () => {

@@ -152,6 +152,26 @@
 		}
 	},
 	"dialogs": {
+		"storyContents": {
+			"title": "Story contents",
+			"metadata": "Story",
+			"name": "Name",
+			"format": "Story format",
+			"startPassage": "Start passage",
+			"passageCount": "Passage count",
+			"wordCount": "Word count",
+			"passagesLabel": "Passages",
+			"tagsLabel": "Passage tags",
+			"variablesLabel": "Variables",
+			"imagesLabel": "Images",
+			"importImages": "Import images",
+			"noImages": "No images imported yet.",
+			"copyCode": "Copy code for this image",
+			"previewImage": "Preview image",
+			"start": "Start",
+			"noTags": "This story has no passage tags.",
+			"noVariables": "No variables were detected in this story."
+		},
 		"aboutTwine": {
 			"donateToTwine": "Help Twine Grow With A Donation",
 			"codeHeader": "Code",
@@ -335,6 +355,7 @@
 		"storyEdit": {
 			"toolbar": {
 				"findAndReplace": "Find and Replace",
+				"storyContents": "Contents",
 				"goTo": "Go To",
 				"javaScript": "JavaScript",
 				"passageTags": "Passage Tags",

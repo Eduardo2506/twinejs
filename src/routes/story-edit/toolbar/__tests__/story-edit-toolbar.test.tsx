@@ -13,6 +13,7 @@ const TestStoryEditToolbar = () => {
 	return (
 		<StoryEditToolbar
 			getCenter={() => ({left: 0, top: 0})}
+			setCenter={jest.fn()}
 			story={stories[0]}
 			onOpenFuzzyFinder={jest.fn()}
 		/>

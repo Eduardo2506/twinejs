@@ -3,6 +3,7 @@ import {useParams} from 'react-router-dom';
 import {MainContent} from '../../components/container/main-content';
 import {DocumentTitle} from '../../components/document-title/document-title';
 import {DialogsContextProvider} from '../../dialogs';
+import {IMAGE_ASSET_TAG} from '../../dialogs/story-contents';
 import { usePrefsContext } from '../../store/prefs';
 import {storyWithId} from '../../store/stories';
 import {
@@ -36,6 +37,19 @@ export const InnerStoryEditRoute: React.FC = () => {
 	} = usePassageChangeHandlers(story);
 	const visibleZoom = useZoomTransition(story.zoom, mainContent.current);
 
+	// Image-asset passages (created by the Story contents → Images panel) are
+	// hidden from the map. They piggyback on the passage storage but are
+	// conceptually a separate asset library, so we don't want them cluttering
+	// the canvas as squares.
+
+	const visiblePassages = React.useMemo(
+		() =>
+			story.passages.filter(
+				passage => !passage.tags.includes(IMAGE_ASSET_TAG)
+			),
+		[story.passages]
+	);
+
 	useZoomShortcuts(story);
 	useInitialPassageCreation(story, getCenter);
 
@@ -45,6 +59,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 			<StoryEditToolbar
 				getCenter={getCenter}
 				onOpenFuzzyFinder={() => setFuzzyFinderOpen(true)}
+				setCenter={setCenter}
 				story={story}
 			/>
 			<MainContent grabbable padded={false} ref={mainContent}>
@@ -57,7 +72,7 @@ export const InnerStoryEditRoute: React.FC = () => {
 					onEdit={handleEditPassage}
 					onSelect={handleSelectPassage}
 					onSelectRect={handleSelectRect}
-					passages={story.passages}
+					passages={visiblePassages}
 					startPassageId={story.startPassage}
 					tagColors={story.tagColors}
 					tagDisplay={prefs.passageTagDisplay}
