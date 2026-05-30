@@ -89,6 +89,7 @@
 		"browserslist-to-esbuild": "^1.2.0",
 		"cpy": "^11.0.1",
 		"cpy-cli": "^5.0.0",
+		"cross-env": "^10.1.0",
 		"cross-var": "^1.1.0",
 		"electron": "^41.2.0",
 		"electron-builder": "^23.6.0",
@@ -131,7 +132,7 @@
 		"lint": "eslint src",
 		"start": "vite",
 		"start:docs": "cd docs/en && mdbook serve",
-		"start:electron": "NODE_ENV=development npm-run-all --serial clean --parallel build:web build:electron-main --serial start:electron:boot",
+		"start:electron": "cross-env NODE_ENV=development npm-run-all --serial clean --parallel build:web build:electron-main --serial start:electron:boot",
 		"start:electron:boot": "electron electron-build/main/src/electron/main-process/index.js",
 		"test": "jest --watch",
 		"test:coverage": "jest --coverage"
